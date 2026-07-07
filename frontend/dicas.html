@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dicas - MiAuDote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            purple: {
+              50: '#F3E8FF',
+              100: '#E9D5FF',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+            },
+            orange: {
+              400: '#FB923C',
+              500: '#F59E0B',
+            },
+            cream: '#FBF7F4',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+            <a href="index.html" class="flex items-center">
+          <img 
+            src="logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-600 hover:text-purple-600 transition">Início</a>
+          <a href="pets.html" class="text-gray-600 hover:text-purple-600 transition">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-gray-600 hover:text-purple-600 transition">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600 hover:text-purple-600 transition">Sobre nós</a>
+          <a href="dicas.html" class="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">Dicas</a>
+          <a href="contato.html" class="text-gray-600 hover:text-purple-600 transition">Contato</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <div id="auth-buttons" class="hidden md:flex items-center space-x-4">
+            <a id="login-link" href="login.html" class="text-gray-600 hover:text-purple-600 transition">Login</a>
+            <a id="register-link" href="cadastro.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition">Cadastro</a>
+          </div>
+          <div id="user-profile" class="hidden items-center space-x-3">
+            <img id="profile-avatar" src="/MiauDote-main/frontend/img/perfil.png" alt="Perfil" class="w-10 h-10 rounded-full object-cover shadow-sm">
+            <div class="flex flex-col">
+              <span id="profile-name" class="text-gray-800 font-semibold text-sm">Usuário</span>
+            </div>
+            <button id="logout-btn" class="text-sm text-gray-500 hover:text-gray-700">Sair</button>
+          </div>
+          <button class="hidden md:block text-purple-600 hover:text-purple-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </button>
+          <a href="pets.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition flex items-center space-x-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+            <span class="hidden sm:inline">Quero adotar</span>
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col space-y-3">
+          <a href="index.html" class="text-gray-600">Início</a>
+          <a href="pets.html" class="text-gray-600">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-gray-600">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600">Sobre nós</a>
+          <a href="dicas.html" class="text-purple-600 font-semibold">Dicas</a>
+          <a href="contato.html" class="text-gray-600">Contato</a>
+                  <a href="login.html" class="text-gray-600">Login</a>`n          <a href="cadastro.html" class="text-gray-600">Cadastro</a>`n</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <svg class="w-10 h-10 text-purple-400 mb-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 flex items-center">
+            <svg class="w-10 h-10 mr-3 text-purple-600" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+            Dicas
+          </h1>
+          <p class="text-gray-600 text-lg">
+            Informação e carinho para você cuidar ainda<br>
+            melhor do seu pet e fortalecer essa conexão.
+          </p>
+        </div>
+        <div class="relative hidden md:block">
+          <div class="absolute -top-4 right-10">
+            <svg class="w-12 h-12 text-purple-300" viewBox="0 0 24 24" fill="currentColor" opacity="0.5">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div class="absolute bottom-0 right-0">
+            <svg class="w-16 h-16 text-purple-500" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <img src="img/cachorro e gato.png" alt="Cachorro e gato" class="w-full max-w-md mx-auto rounded-3xl shadow-lg object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tags -->
+  <section class="pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-gray-600 font-medium">Explore por tema:</span>
+        <button class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          Todos
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2"/>
+            <circle cx="16" cy="8" r="2"/>
+            <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+          </svg>
+          Cães
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2"/>
+            <circle cx="16" cy="8" r="2"/>
+            <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+          </svg>
+          Gatos
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Saúde
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Comportamento
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Cuidados
+        </button>
+        <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-full text-sm font-medium hover:border-purple-600 hover:text-purple-600 flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          Adoção
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Tips Grid -->
+        <div class="flex-1">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Tip Card 1 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/cao_calnmo.png" alt="Cão calmo" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Comportamento</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Como deixar seu cão mais calmo e feliz</h3>
+                <p class="text-gray-600 text-sm mb-3">Dicas simples para reduzir a ansiedade e melhorar o bem-estar do seu amigo.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  12 de mai, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  5 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 2 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/gato_brincando.png" alt="Gato brincando" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-purple-600 text-white text-xs px-3 py-1 rounded-full">Gatos</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Enriquecimento ambiental para gatos</h3>
+                <p class="text-gray-600 text-sm mb-3">Saiba como estimular seu gato física e mentalmente todos os dias.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  08 de mai, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  4 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 3 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/gato_vacinado.png" alt="Vacinação" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-green-500 text-white text-xs px-3 py-1 rounded-full">Saúde</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Vacinas: proteção que salva vidas</h3>
+                <p class="text-gray-600 text-sm mb-3">Entenda a importância da vacinação e o calendário recomendado.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  02 de mai, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  6 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 4 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/adrestamento.png" alt="Adestramento" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Cães</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Adestramento positivo: o que é e como funciona</h3>
+                <p class="text-gray-600 text-sm mb-3">Técnicas que fortalecem o vínculo e ensinam com respeito e carinho.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  28 de abr, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  7 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 5 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/dicas.png" alt="Cuidados com gato" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-pink-500 text-white text-xs px-3 py-1 rounded-full">Cuidados</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Cuidados essenciais com seu gato em cada fase</h3>
+                <p class="text-gray-600 text-sm mb-3">Do filhote ao idoso, saiba o que muda e como adaptar os cuidados.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  22 de abr, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  5 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 6 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/raçao.png" alt="Alimentação" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-green-500 text-white text-xs px-3 py-1 rounded-full">Saúde</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Alimentação natural x ração: qual a melhor opção?</h3>
+                <p class="text-gray-600 text-sm mb-3">Veja os prós e contras e escolha o melhor para o seu pet.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  15 de abr, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  6 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 7 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/gato_aranhando.png" alt="Gato arranhando" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-purple-600 text-white text-xs px-3 py-1 rounded-full">Gatos</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Meu gato arranha tudo! E agora?</h3>
+                <p class="text-gray-600 text-sm mb-3">Entenda esse comportamento e aprenda a redirecionar sem punições.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  10 de abr, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  4 min de leitura
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Card 8 -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
+              <div class="relative">
+                <img src="img/introduçao_pets.png" alt="Introdução de pets" class="w-full h-40 object-cover">
+                <span class="absolute bottom-3 left-3 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Adoção</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-gray-800 mb-2">Introdução entre pets: como fazer do jeito certo</h3>
+                <p class="text-gray-600 text-sm mb-3">Passo a passo para uma convivência harmoniosa desde o início.</p>
+                <div class="flex items-center text-gray-400 text-xs">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  05 de abr, 2024
+                  <span class="mx-2">•</span>
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  6 min de leitura
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-center mt-12 space-x-2">
+            <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center text-gray-500 hover:border-purple-600 hover:text-purple-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <button class="w-10 h-10 rounded-lg bg-purple-600 text-white font-semibold">1</button>
+            <button class="w-10 h-10 rounded-lg border border-gray-300 text-gray-700 hover:border-purple-600 hover:text-purple-600">2</button>
+            <button class="w-10 h-10 rounded-lg border border-gray-300 text-gray-700 hover:border-purple-600 hover:text-purple-600">3</button>
+            <span class="text-gray-400">...</span>
+            <button class="w-10 h-10 rounded-lg border border-gray-300 text-gray-700 hover:border-purple-600 hover:text-purple-600">8</button>
+            <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center text-gray-500 hover:border-purple-600 hover:text-purple-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:w-80 flex-shrink-0 space-y-6">
+          <!-- Search -->
+          <div class="relative">
+            <input type="text" placeholder="Buscar dicas..." class="w-full border border-gray-300 rounded-xl px-4 py-3 pl-4 pr-10 focus:border-purple-600 focus:ring-purple-600">
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Featured Tip -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="text-purple-600 font-semibold text-sm mb-3 flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+              Dica em destaque
+            </h3>
+            <div class="flex gap-4">
+              <div class="flex-1">
+                <h4 class="font-bold text-gray-800 mb-2">Verão: cuidados para dias quentes com seu pet</h4>
+                <p class="text-gray-600 text-sm mb-3">Atenção à hidratação, passeios e superfícies quentes.</p>
+                <a href="#" class="text-purple-600 font-semibold text-sm flex items-center hover:text-purple-700">
+                  Ler dica completa
+                  <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </a>
+              </div>
+              <img src="images/dica-verao.jpg" alt="Pet no verão" class="w-20 h-20 rounded-xl object-cover">
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-bold text-gray-800 mb-2 flex items-center">
+              <svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              Assine nossa newsletter
+            </h3>
+            <p class="text-gray-600 text-sm mb-4">Receba dicas exclusivas e novidades sobre adoção no seu e-mail.</p>
+            <input type="email" placeholder="Seu melhor e-mail" class="w-full border border-gray-300 rounded-xl px-4 py-3 mb-3 focus:border-purple-600 focus:ring-purple-600">
+            <button class="w-full bg-orange-500 text-white font-semibold py-3 rounded-xl hover:bg-orange-600 transition">
+              Quero receber
+            </button>
+            <svg class="w-10 h-10 text-purple-300 ml-auto mt-2" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+
+          <!-- Suggest Topic -->
+          <div class="bg-purple-50 rounded-2xl p-6">
+            <h3 class="font-bold text-gray-800 mb-2 flex items-center">
+              <svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+              Tem uma sugestão de tema?
+            </h3>
+            <p class="text-gray-600 text-sm mb-4">Conte pra gente! Sua ideia pode ajudar outros tutores.</p>
+            <button class="bg-white text-purple-600 font-semibold px-6 py-2 rounded-xl border border-purple-600 hover:bg-purple-50 transition">
+              Enviar sugestão
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+ <!-- Footer -->
+  <footer class="bg-purple-500 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+           <a href="index.html" class="flex items-center">
+          <img 
+            src="img/logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+          <p class="mt-4 text-purple-200 text-sm">Conectando pets e famílias com amor desde 2020.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Links</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li><a href="pets.html" class="hover:text-white">Pets para adoção</a></li>
+            <li><a href="como-adotar.html" class="hover:text-white">Como adotar</a></li>
+            <li><a href="sobre.html" class="hover:text-white">Sobre nós</a></li>
+            <li><a href="dicas.html" class="hover:text-white">Dicas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Contato</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li>contato@miaudote.org.br</li>
+            <li>(11) 98765-4321</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Redes Sociais</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-purple-500 mt-8 pt-8 text-center text-purple-200 text-sm">
+        <p>&copy; 2024 MiAuDote. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+  <script src="js/header-auth.js"></script>
+</body>
+</html>
+

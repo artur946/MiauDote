@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como Adotar - MiAuDote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            purple: {
+              50: '#F3E8FF',
+              100: '#E9D5FF',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+            },
+            orange: {
+              400: '#FB923C',
+              500: '#F59E0B',
+            },
+            cream: '#FBF7F4',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+              <a href="index.html" class="flex items-center">
+          <img 
+            src="img/logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-600 hover:text-purple-600 transition">Início</a>
+          <a href="pets.html" class="text-gray-600 hover:text-purple-600 transition">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600 hover:text-purple-600 transition">Sobre nós</a>
+          <a href="dicas.html" class="text-gray-600 hover:text-purple-600 transition">Dicas</a>
+          <a href="contato.html" class="text-gray-600 hover:text-purple-600 transition">Contato</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <div id="auth-buttons" class="hidden md:flex items-center space-x-4">
+            <a id="login-link" href="login.html" class="text-gray-600 hover:text-purple-600 transition">Login</a>
+            <a id="register-link" href="cadastro.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition">Cadastro</a>
+          </div>
+          <div id="user-profile" class="hidden items-center space-x-3">
+            <img id="profile-avatar" src="img/perfil.png" alt="Perfil" class="w-10 h-10 rounded-full object-cover shadow-sm">
+            <div class="flex flex-col">
+              <span id="profile-name" class="text-gray-800 font-semibold text-sm">Usuário</span>
+            </div>
+            <button id="logout-btn" class="text-sm text-gray-500 hover:text-gray-700">Sair</button>
+          </div>
+          <button class="hidden md:block text-purple-600 hover:text-purple-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </button>
+          <a href="pets.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition flex items-center space-x-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+            <span class="hidden sm:inline">Quero adotar</span>
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col space-y-3">
+          <a href="index.html" class="text-gray-600">Início</a>
+          <a href="pets.html" class="text-gray-600">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-purple-600 font-semibold">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600">Sobre nós</a>
+          <a href="dicas.html" class="text-gray-600">Dicas</a>
+          <a href="contato.html" class="text-gray-600">Contato</a>
+          <div id="auth-buttons-mobile" class="flex flex-col space-y-2">
+            <a id="login-link-mobile" href="login.html" class="text-gray-600">Login</a>
+            <a id="register-link-mobile" href="cadastro.html" class="text-gray-600">Cadastro</a>
+          </div>
+          <div id="user-profile-mobile" class="hidden flex-col space-y-2">
+            <div class="flex items-center space-x-3">
+              <img id="profile-avatar-mobile" src="/MiauDote-main/frontend/img/perfil.png" alt="Perfil" class="w-10 h-10 rounded-full object-cover">
+              <span id="profile-name-mobile" class="font-semibold">Usuário</span>
+            </div>
+            <button id="logout-btn-mobile" class="text-left text-sm text-gray-500">Sair</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+            Como adotar
+            <svg class="inline-block w-10 h-10 text-purple-400 ml-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </h1>
+          <p class="text-xl text-purple-600 font-semibold mb-4">
+            Um novo amigo pode estar mais perto<br>do que você imagina.
+          </p>
+          <p class="text-gray-600 mb-6">
+            Nosso processo de adoção é simples, seguro e cheio<br>
+            de carinho. Tudo para garantir o melhor para você<br>
+            e para o pet.
+          </p>
+        </div>
+        <div class="relative">
+          <div class="absolute -top-4 right-20 hidden md:block">
+            <svg class="w-12 h-12 text-purple-300" viewBox="0 0 24 24" fill="currentColor" opacity="0.5">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div class="absolute bottom-10 -right-4 hidden md:block">
+            <svg class="w-16 h-16 text-purple-500" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div class="absolute top-20 right-10 hidden md:block">
+            <svg class="w-8 h-8 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <img src="img/cachorro e gato.png" alt="Cachorro e gato" class="w-full max-w-md mx-auto rounded-3xl shadow-lg object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-12">
+        Passo a passo para adoção
+        <svg class="inline-block w-8 h-8 text-purple-600 ml-2" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="8" cy="8" r="2"/>
+          <circle cx="16" cy="8" r="2"/>
+          <circle cx="6" cy="13" r="1.5"/>
+          <circle cx="18" cy="13" r="1.5"/>
+          <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+        </svg>
+      </h2>
+
+      <div class="grid md:grid-cols-5 gap-4">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm relative">
+          <span class="absolute -top-3 -left-3 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</span>
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 text-center mb-2">Escolha seu amigo</h3>
+          <p class="text-gray-600 text-sm text-center">Navegue pelos pets disponíveis e encontre aquele que combina com você.</p>
+          <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm relative">
+          <span class="absolute -top-3 -left-3 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</span>
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 text-center mb-2">Preencha o formulário</h3>
+          <p class="text-gray-600 text-sm text-center">Conte um pouco sobre você, sua rotina e o lar que pode oferecer para o pet.</p>
+          <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm relative">
+          <span class="absolute -top-3 -left-3 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">3</span>
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 text-center mb-2">Entrevista</h3>
+          <p class="text-gray-600 text-sm text-center">Nossa equipe entrará em contato para uma conversa e tirar todas as dúvidas.</p>
+          <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm relative">
+          <span class="absolute -top-3 -left-3 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">4</span>
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 text-center mb-2">Visita (se necessário)</h3>
+          <p class="text-gray-600 text-sm text-center">Podemos fazer uma visita para garantir que tudo está pronto para a chegada do pet.</p>
+          <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm relative">
+          <span class="absolute -top-3 -left-3 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-sm">5</span>
+          <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-800 text-center mb-2">Adoção com amor!</h3>
+          <p class="text-gray-600 text-sm text-center">Tudo certo? Então é só assinar o termo de adoção e dar início a essa nova história!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ and Responsible Adoption -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- FAQ -->
+        <div class="bg-cream rounded-2xl p-8">
+          <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+            <svg class="w-6 h-6 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Dúvidas frequentes
+          </h2>
+          <div class="space-y-4">
+            <details class="group">
+              <summary class="flex justify-between items-center cursor-pointer py-3 border-b border-gray-200">
+                <span class="font-medium text-gray-800">Existe algum custo para adotar?</span>
+                <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="text-gray-600 text-sm py-3">A adoção é gratuita! Cobramos apenas uma taxa simbólica para ajudar a cobrir os custos de vacinação e castração.</p>
+            </details>
+            <details class="group">
+              <summary class="flex justify-between items-center cursor-pointer py-3 border-b border-gray-200">
+                <span class="font-medium text-gray-800">Quais são os requisitos para adoção?</span>
+                <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="text-gray-600 text-sm py-3">Ser maior de 18 anos, apresentar documento de identidade e comprovante de residência.</p>
+            </details>
+            <details class="group">
+              <summary class="flex justify-between items-center cursor-pointer py-3 border-b border-gray-200">
+                <span class="font-medium text-gray-800">Posso adotar se moro de aluguel?</span>
+                <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="text-gray-600 text-sm py-3">Sim! Basta verificar se seu contrato permite animais de estimação.</p>
+            </details>
+            <details class="group">
+              <summary class="flex justify-between items-center cursor-pointer py-3 border-b border-gray-200">
+                <span class="font-medium text-gray-800">E se eu já tiver outros pets?</span>
+                <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <p class="text-gray-600 text-sm py-3">Ótimo! Podemos ajudar a fazer uma apresentação gradual entre eles.</p>
+            </details>
+          </div>
+          <a href="#" class="text-purple-600 font-semibold text-sm mt-6 inline-flex items-center hover:text-purple-700">
+            Ver todas as perguntas
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Responsible Adoption -->
+        <div class="bg-purple-50 rounded-2xl p-8">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mr-4">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="8" cy="8" r="2"/>
+                <circle cx="16" cy="8" r="2"/>
+                <circle cx="6" cy="13" r="1.5"/>
+                <circle cx="18" cy="13" r="1.5"/>
+                <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+              </svg>
+            </div>
+            <h2 class="text-xl font-bold text-purple-600">Adoção responsável</h2>
+          </div>
+          <p class="text-gray-600 mb-6">
+            Adotar é um ato de amor e responsabilidade.<br>
+            Ao adotar, você se compromete a oferecer cuidados,<br>
+            carinho e segurança por toda a vida do pet.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center">
+              <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-purple-600 text-sm">Amor</h3>
+              <p class="text-gray-500 text-xs">Dê carinho e atenção todos os dias.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-purple-600 text-sm">Cuidados</h3>
+              <p class="text-gray-500 text-xs">Alimentação adequada, saúde e higiene.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-purple-600 text-sm">Segurança</h3>
+              <p class="text-gray-500 text-xs">Um lar protegido e livre de perigos.</p>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-2">
+                <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="8" cy="8" r="2"/>
+                  <circle cx="16" cy="8" r="2"/>
+                  <circle cx="6" cy="13" r="1.5"/>
+                  <circle cx="18" cy="13" r="1.5"/>
+                  <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-purple-600 text-sm">Compromisso</h3>
+              <p class="text-gray-500 text-xs">Eles dependem de você para sempre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-12 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-purple-50 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+        <div class="flex items-center mb-6 md:mb-0">
+          <div class="w-16 h-16 bg-orange-400 rounded-2xl flex items-center justify-center mr-4">
+            <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Pronto para mudar uma vida?</h2>
+            <p class="text-gray-600">Seu novo melhor amigo está te esperando!</p>
+          </div>
+        </div>
+        <a href="pets.html" class="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-700 transition flex items-center">
+          <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2"/>
+            <circle cx="16" cy="8" r="2"/>
+            <circle cx="6" cy="13" r="1.5"/>
+            <circle cx="18" cy="13" r="1.5"/>
+            <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+          </svg>
+          Ver pets para adoção
+        </a>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+  <!-- Pets Disponíveis -->
+  <section class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-8">Pets disponíveis para adoção</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <img src="img/luna.png" alt="Luna" class="w-full h-56 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800">Luna</h3>
+            <p class="text-sm text-gray-600">Fêmea • 2 anos • Porte médio</p>
+            <div class="mt-4 flex items-center justify-between">
+              <button class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 open-adopt" data-pet="Luna">Adotar</button>
+              <a href="pets.html" class="text-purple-600 text-sm">Ver perfil</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <img src="img/mel.png" alt="Mel" class="w-full h-56 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800">Mel</h3>
+            <p class="text-sm text-gray-600">Macho • 1 ano • Porte pequeno</p>
+            <div class="mt-4 flex items-center justify-between">
+              <button class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 open-adopt" data-pet="Mel">Adotar</button>
+              <a href="pets.html" class="text-purple-600 text-sm">Ver perfil</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <img src="img/Nina.png" alt="Nina" class="w-full h-56 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800">Nina</h3>
+            <p class="text-sm text-gray-600">Fêmea • 3 anos • Porte pequeno</p>
+            <div class="mt-4 flex items-center justify-between">
+              <button class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 open-adopt" data-pet="Nina">Adotar</button>
+              <a href="pets.html" class="text-purple-600 text-sm">Ver perfil</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <img src="img/luffy.png" alt="Luffy" class="w-full h-56 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-gray-800">Luffy</h3>
+            <p class="text-sm text-gray-600">Macho • 4 anos • Porte grande</p>
+            <div class="mt-4 flex items-center justify-between">
+              <button class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 open-adopt" data-pet="Luffy">Adotar</button>
+              <a href="pets.html" class="text-purple-600 text-sm">Ver perfil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Formulário de Adoção -->
+  <div id="adopt-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="text-xl font-bold text-gray-800">Formulário de adoção</h3>
+        <button id="close-modal" class="text-gray-500 hover:text-gray-700">Fechar</button>
+      </div>
+      <form id="adopt-form" class="space-y-4">
+        <input type="hidden" name="pet_id" id="pet-id">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Nome completo</label>
+          <input name="nome" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">E-mail</label>
+            <input type="email" name="email" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Telefone</label>
+            <input name="telefone" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Endereço</label>
+          <input name="endereco" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Observações (serão enviadas para a ONG)</label>
+          <textarea name="observacoes" id="modal-observacoes" rows="4" class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+        </div>
+        <div class="flex items-center justify-end space-x-3">
+          <button type="button" id="cancel-btn" class="px-4 py-2 text-gray-700 rounded-md border">Cancelar</button>
+          <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold">Enviar pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inline Formulário de Adoção (aparece abaixo dos cards) -->
+  <section id="inline-adopt-section" class="py-12 bg-cream hidden">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="inline-modal-title" class="text-xl font-bold text-gray-800">Formulário de adoção</h3>
+          <button id="inline-close" class="text-gray-500 hover:text-gray-700">Fechar</button>
+        </div>
+        <form id="inline-adopt-form" class="space-y-4">
+          <input type="hidden" name="pet_id" id="inline-pet-id">
+          <input type="hidden" name="pet_name" id="inline-pet-name">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Nome completo</label>
+            <input name="nome" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">E-mail</label>
+              <input type="email" name="email" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Telefone</label>
+              <input name="telefone" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Endereço</label>
+            <input name="endereco" required class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Observações (serão enviadas para a ONG)</label>
+            <textarea name="observacoes" id="inline-observacoes" rows="4" class="mt-1 block w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+          </div>
+          <div class="flex items-center justify-end space-x-3">
+            <button type="button" id="inline-cancel-btn" class="px-4 py-2 text-gray-700 rounded-md border">Cancelar</button>
+            <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold">Enviar pedido</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-purple-500 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+           <a href="index.html" class="flex items-center">
+          <img 
+            src="img/logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+          <p class="mt-4 text-purple-200 text-sm">Conectando pets e famílias com amor desde 2020.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Links</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li><a href="pets.html" class="hover:text-white">Pets para adoção</a></li>
+            <li><a href="como-adotar.html" class="hover:text-white">Como adotar</a></li>
+            <li><a href="sobre.html" class="hover:text-white">Sobre nós</a></li>
+            <li><a href="dicas.html" class="hover:text-white">Dicas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Contato</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li>contato@miaudote.org.br</li>
+            <li>(11) 98765-4321</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Redes Sociais</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-purple-500 mt-8 pt-8 text-center text-purple-200 text-sm">
+        <p>&copy; 2024 MiAuDote. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const API_BASE = 'http://localhost:3001';
+
+    // Wrapper de fetch: tenta rota relativa primeiro, depois API_BASE
+    async function fetchApi(path, options = {}) {
+      try {
+        const rel = await fetch(path, options);
+        if (rel && rel.ok) return rel;
+      } catch (err) {
+      }
+      const url = API_BASE + path;
+      return fetch(url, options);
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Modal e formulário de adoção
+    function openModal() {
+      const modal = document.getElementById('adopt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('adopt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Mapa em memória de nome->id para resolver rapidamente sem chamar a API no submit
+    const PET_NAME_TO_ID = new Map();
+
+    // Tenta injetar data-pet-id nos botões com base na lista da API (melhora confiabilidade)
+    (async function injectPetIds() {
+      try {
+        const res = await fetchApi('/api/pets');
+        if (!res.ok) return console.warn('injectPetIds: /api/pets retornou', res.status);
+        const pets = await res.json();
+        const map = new Map(pets.map(p => [String(p.nome).toLowerCase(), p.id]));
+        map.forEach((v,k) => PET_NAME_TO_ID.set(k, v));
+        document.querySelectorAll('.open-adopt').forEach(btn => {
+          const nameFromAttr = (btn.dataset.pet || '').trim();
+          let name = nameFromAttr;
+          if (!name) {
+            const card = btn.closest('.p-4') || btn.closest('div');
+            const h3 = card ? card.querySelector('h3') : null;
+            if (h3) name = h3.textContent.trim();
+          }
+          if (name) {
+            const id = map.get(name.toLowerCase());
+            if (id) btn.dataset.petId = id;
+          }
+        });
+      } catch (err) {
+        console.warn('injectPetIds falhou:', err);
+      }
+    })();
+
+    // Mostrar formulário inline e rolar até ele
+    async function showInlineForm(petIdentifier) {
+      const section = document.getElementById('inline-adopt-section');
+      const petIdInput = document.getElementById('inline-pet-id');
+      const petIdCandidate = petIdentifier && !Number.isNaN(parseInt(petIdentifier, 10)) ? parseInt(petIdentifier, 10) : '';
+      let petId = petIdCandidate;
+      const petNameFallback = !petId && petIdentifier ? petIdentifier : '';
+      if (!petId && petIdentifier) {
+        // tenta resolver pelo mapa local antes de chamar a API
+        const mapped = PET_NAME_TO_ID.get(String(petIdentifier).toLowerCase());
+        if (mapped) {
+          petId = mapped;
+        } else {
+          try {
+            const res = await fetchApi('/api/pets');
+            if (res && res.ok) {
+              const pets = await res.json();
+              const found = pets.find(p => p.nome && p.nome.toLowerCase() === petIdentifier.toLowerCase());
+              if (found) petId = found.id;
+            }
+          } catch (err) {
+            console.warn('Não foi possível resolver nome do pet para id:', err);
+          }
+        }
+      }
+      petIdInput.value = petId;
+      const petNameInput = document.getElementById('inline-pet-name');
+      if (petNameInput) petNameInput.value = petNameFallback;
+      document.getElementById('inline-modal-title').textContent = petId ? `Formulário de adoção — pet #${petId}` : `Formulário de adoção`;
+      section.classList.remove('hidden');
+      // scroll suave
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // opcional: focar primeiro campo
+      const firstInput = section.querySelector('input[name="nome"]');
+      if (firstInput) firstInput.focus();
+    }
+
+    function hideInlineForm() {
+      const section = document.getElementById('inline-adopt-section');
+      section.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.open-adopt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const petId = btn.dataset.petId || btn.dataset.pet || '';
+        // Mostrar o formulário inline e rolar até ele
+        showInlineForm(petId);
+      });
+    });
+
+    // handlers para o modal (mantidos caso prefira modal)
+    const closeModalBtn = document.getElementById('close-modal');
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    const cancelModalBtn = document.getElementById('cancel-btn');
+    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+    // handlers para o formulário inline
+    const inlineClose = document.getElementById('inline-close');
+    if (inlineClose) inlineClose.addEventListener('click', hideInlineForm);
+    const inlineCancel = document.getElementById('inline-cancel-btn');
+    if (inlineCancel) inlineCancel.addEventListener('click', hideInlineForm);
+
+    document.getElementById('adopt-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const petIdVal = document.getElementById('pet-id').value;
+      const observacoes = document.getElementById('modal-observacoes').value || null;
+      if (!petIdVal) {
+        alert('Erro: pet_id não informado. Contate a ONG.');
+        return;
+      }
+      const token = localStorage.getItem('token');
+      if (!token) {
+        if (confirm('Você precisa estar logado para solicitar a adoção. Deseja fazer login agora?')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+      try {
+        const res = await fetchApi('/api/adocoes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({ pet_id: parseInt(petIdVal, 10), observacoes }),
+        });
+        if (res && res.status === 201) {
+          alert('Pedido enviado! Entraremos em contato em breve.');
+          e.target.reset();
+          closeModal();
+        } else if (res && res.status === 401) {
+          alert('Sessão expirada. Faça login novamente.');
+          window.location.href = 'login.html';
+        } else if (res && !res.ok) {
+          const body = await res.json().catch(() => ({}));
+          alert(body.message || 'Erro ao enviar pedido.');
+        } else {
+          saveOfflineAdoption({ pet_id: petIdVal, observacoes, timestamp: Date.now() });
+          alert('Sem conexão: pedido salvo localmente e será enviado quando houver conexão.');
+          e.target.reset();
+          closeModal();
+        }
+      } catch (err) {
+        console.error(err);
+        saveOfflineAdoption({ pet_id: petIdVal, observacoes, timestamp: Date.now() });
+        alert('Sem conexão: pedido salvo localmente e será enviado quando houver conexão.');
+        e.target.reset();
+        closeModal();
+      }
+    });
+
+    document.getElementById('inline-adopt-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      let petIdVal = document.getElementById('inline-pet-id').value;
+      const petNameVal = document.getElementById('inline-pet-name').value || '';
+      const observacoes = document.getElementById('inline-observacoes').value || null;
+      if (!petIdVal || Number.isNaN(parseInt(petIdVal, 10))) {
+        if (petNameVal) {
+          // tenta primeiro resolver pelo mapa local
+          const mapped = PET_NAME_TO_ID.get(petNameVal.toLowerCase());
+          if (mapped) {
+            petIdVal = String(mapped);
+          } else {
+            try {
+              const r = await fetchApi('/api/pets');
+              if (r && r.ok) {
+                const pets = await r.json();
+                const found = pets.find(p => p.nome && p.nome.toLowerCase() === petNameVal.toLowerCase());
+                if (found) petIdVal = String(found.id);
+              }
+            } catch (err) {
+              console.warn('Erro ao resolver pet por nome', err);
+            }
+          }
+        }
+      }
+      if (!petIdVal) {
+        alert('Erro: pet_id não informado. Contate a ONG.');
+        return;
+      }
+      const token = localStorage.getItem('token');
+      if (!token) {
+        if (confirm('Você precisa estar logado para solicitar a adoção. Deseja fazer login agora?')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+      try {
+        const res = await fetchApi('/api/adocoes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({ pet_id: parseInt(petIdVal, 10), observacoes }),
+        });
+        if (res && res.status === 201) {
+          alert('Pedido enviado! Entraremos em contato em breve.');
+          e.target.reset();
+          hideInlineForm();
+        } else if (res && res.status === 401) {
+          alert('Sessão expirada. Faça login novamente.');
+          window.location.href = 'login.html';
+        } else if (res && !res.ok) {
+          const body = await res.json().catch(() => ({}));
+          alert(body.message || 'Erro ao enviar pedido.');
+        } else {
+          saveOfflineAdoption({ pet_id: petIdVal, observacoes, timestamp: Date.now() });
+          alert('Sem conexão: pedido salvo localmente e será enviado quando houver conexão.');
+          e.target.reset();
+          hideInlineForm();
+        }
+      } catch (err) {
+        console.error(err);
+        saveOfflineAdoption({ pet_id: petIdVal, observacoes, timestamp: Date.now() });
+        alert('Sem conexão: pedido salvo localmente e será enviado quando houver conexão.');
+        e.target.reset();
+        hideInlineForm();
+      }
+    });
+
+    function saveOfflineAdoption(obj) {
+      try {
+        const key = 'offline_adocoes';
+        const cur = JSON.parse(localStorage.getItem(key) || '[]');
+        cur.push(obj);
+        localStorage.setItem(key, JSON.stringify(cur));
+      } catch (e) {
+        console.warn('Não foi possível salvar offline', e);
+      }
+    }
+  </script>
+  <script src="js/header-auth.js"></script>
+</body>
+</html>
+

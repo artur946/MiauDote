@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiAuDote - Adoção de Pets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            purple: {
+              50: '#F3E8FF',
+              100: '#E9D5FF',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+            },
+            orange: {
+              400: '#FB923C',
+              500: '#F59E0B',
+            },
+            cream: '#FBF7F4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .paw-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23E9D5FF' stroke-width='1.5'%3E%3Cpath d='M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3Ccircle cx='16' cy='8' r='2'/%3E%3Ccircle cx='6' cy='13' r='1.5'/%3E%3Ccircle cx='18' cy='13' r='1.5'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body class="bg-cream font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+    
+  
+        <a href="index.html" class="flex items-center">
+          <img 
+            src="img/logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">Início</a>
+          <a href="pets.html" class="text-gray-600 hover:text-purple-600 transition">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-gray-600 hover:text-purple-600 transition">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600 hover:text-purple-600 transition">Sobre nós</a>
+          <a href="dicas.html" class="text-gray-600 hover:text-purple-600 transition">Dicas</a>
+          <a href="contato.html" class="text-gray-600 hover:text-purple-600 transition">Contato</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center space-x-4">
+          <div id="auth-buttons" class="hidden md:flex items-center space-x-4">
+            <a id="login-link" href="login.html" class="text-gray-600 hover:text-purple-600 transition">Login</a>
+            <a id="register-link" href="cadastro.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition">Cadastro</a>
+          </div>
+          <div id="user-profile" class="hidden items-center space-x-3">
+            <img id="profile-avatar" src="img/perfil.png" alt="Perfil" class="w-10 h-10 rounded-full object-cover shadow-sm">
+            <div class="flex flex-col">
+              <span id="profile-name" class="text-gray-800 font-semibold text-sm">Usuário</span>
+            </div>
+            <button id="logout-btn" class="text-sm text-gray-500 hover:text-gray-700">Sair</button>
+          </div>
+          <button class="hidden md:block text-purple-600 hover:text-purple-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </button>
+          <a href="pets.html" class="bg-purple-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-purple-700 transition flex items-center space-x-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+            <span class="hidden sm:inline">Quero adotar</span>
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="flex flex-col space-y-3">
+          <a href="index.html" class="text-purple-600 font-semibold">Início</a>
+          <a href="pets.html" class="text-gray-600">Pets para adoção</a>
+          <a href="como-adotar.html" class="text-gray-600">Como adotar</a>
+          <a href="sobre.html" class="text-gray-600">Sobre nós</a>
+          <a href="dicas.html" class="text-gray-600">Dicas</a>
+          <a href="contato.html" class="text-gray-600">Contato</a>
+          <div id="auth-buttons-mobile" class="flex flex-col space-y-2">
+            <a id="login-link-mobile" href="login.html" class="text-gray-600">Login</a>
+            <a id="register-link-mobile" href="cadastro.html" class="text-gray-600">Cadastro</a>
+          </div>
+          <div id="user-profile-mobile" class="hidden flex-col space-y-2">
+            <div class="flex items-center space-x-3">
+              <img id="profile-avatar-mobile" src="img/perfil.png" alt="Perfil" class="w-10 h-10 rounded-full object-cover">
+              <span id="profile-name-mobile" class="font-semibold">Usuário</span>
+            </div>
+            <button id="logout-btn-mobile" class="text-left text-sm text-gray-500">Sair</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Left Content -->
+        <div class="relative z-10">
+          <!-- Badge -->
+          <div class="inline-flex items-center bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+            Amor não se compra, se adota.
+          </div>
+
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight mb-6">
+            Encontre um amigo<br>
+            para a <span class="text-purple-600">vida toda.</span>
+            <svg class="inline-block w-10 h-10 text-purple-400 ml-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </h1>
+
+          <p class="text-gray-600 text-lg mb-8">
+            Dê um lar cheio de amor para quem só precisa<br>
+            de uma chance para te fazer feliz.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="pets.html" class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition flex items-center space-x-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="8" cy="8" r="2"/>
+                <circle cx="16" cy="8" r="2"/>
+                <circle cx="6" cy="13" r="1.5"/>
+                <circle cx="18" cy="13" r="1.5"/>
+                <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+              </svg>
+              <span>Ver pets para adoção</span>
+            </a>
+            <a href="como-adotar.html" class="bg-white text-purple-600 border-2 border-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-50 transition flex items-center space-x-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>Como adotar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Image -->
+        <div class="relative">
+          <!-- Decorative elements -->
+          <div class="absolute -top-8 right-20 hidden md:block">
+            <svg class="w-16 h-16 text-purple-300" viewBox="0 0 24 24" fill="currentColor" opacity="0.5">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div class="absolute top-10 -right-4 hidden md:block">
+            <svg class="w-12 h-12 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div class="absolute -bottom-4 right-10 hidden md:block">
+            <svg class="w-20 h-20 text-purple-500" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+
+          <!-- Purple blob background -->
+          <div class="absolute inset-0 bg-purple-100 rounded-full transform scale-110 -z-10 hidden md:block" style="border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;"></div>
+          
+          <img src="img/cachorro e gato.png" alt="Cachorro e gato esperando adoção" class="w-full max-w-lg mx-auto rounded-3xl shadow-lg object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Pets Section -->
+  <section class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+          Pets em destaque
+          <svg class="inline-block w-8 h-8 text-purple-400 ml-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </h2>
+        <p class="text-gray-600">Conheça alguns dos nossos amiguinhos que esperam por um lar.</p>
+      </div>
+
+      <!-- Pet Cards Carousel (carregado do banco via API) -->
+      <div class="relative">
+        <p id="featured-pets-loading" class="text-center text-gray-500 py-8">Carregando pets...</p>
+        <p id="featured-pets-empty" class="hidden text-center text-gray-500 py-8">Nenhum pet disponível no momento.</p>
+        <div id="featured-pets" class="flex overflow-x-auto space-x-6 pb-4 scrollbar-hide snap-x"></div>
+
+        <!-- Navigation Arrows -->
+        <button class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white shadow-lg rounded-full p-3 hover:bg-purple-50 hidden md:block">
+          <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white shadow-lg rounded-full p-3 hover:bg-purple-50 hidden md:block">
+          <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-800 mb-2">Adoção responsável</h3>
+            <p class="text-gray-600 text-sm">Todos os pets são vacinados, vermifugados e castrados.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-800 mb-2">Encontramos lares</h3>
+            <p class="text-gray-600 text-sm">Conectamos pets a famílias cheias de amor.</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-purple-600" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="8" cy="8" r="2"/>
+              <circle cx="16" cy="8" r="2"/>
+              <circle cx="6" cy="13" r="1.5"/>
+              <circle cx="18" cy="13" r="1.5"/>
+              <path d="M12 10c-1.5 0-3 1.5-3 3.5s1.5 4 3 4 3-2 3-4-1.5-3.5-3-3.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-800 mb-2">Transforme uma vida</h3>
+            <p class="text-gray-600 text-sm">Você salva uma vida e ganha um amigo para sempre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-purple-500 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+           <a href="index.html" class="flex items-center">
+          <img 
+            src="img/logo.png" 
+            alt="MiAuDote Logo"
+            class="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
+          >
+        </a>
+          <p class="mt-4 text-purple-200 text-sm">Conectando pets e famílias com amor desde 2020.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Links</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li><a href="pets.html" class="hover:text-white">Pets para adoção</a></li>
+            <li><a href="como-adotar.html" class="hover:text-white">Como adotar</a></li>
+            <li><a href="sobre.html" class="hover:text-white">Sobre nós</a></li>
+            <li><a href="dicas.html" class="hover:text-white">Dicas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Contato</h4>
+          <ul class="space-y-2 text-purple-200 text-sm">
+            <li>contato@miaudote.org.br</li>
+            <li>(11) 98765-4321</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Redes Sociais</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="text-purple-200 hover:text-white">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-purple-500 mt-8 pt-8 text-center text-purple-200 text-sm">
+        <p>&copy; 2024 MiAuDote. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/pets.js"></script>
+  <script src="js/header-auth.js"></script>
+  <script>initFeaturedPets();</script>
+</body>
+</html>
+

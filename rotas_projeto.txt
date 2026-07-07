@@ -1,0 +1,970 @@
+========================================================================
+             MIAUDOTE API - LISTA DE ROTAS FUNCIONAIS E EXISTENTES
+========================================================================
+
+Este documento lista todas as rotas da API disponíveis no projeto MiauDote,
+divididas por área, indicando o método HTTP, o caminho do endpoint,
+o nível de acesso/permissão necessário, uma breve descrição, exemplos de
+URLs para testes, corpos JSON de requisição (quando aplicável) e exemplos
+de código em JavaScript (usando a API Fetch).
+
+Todos os endpoints da API possuem o prefixo "/api". O endereço padrão
+local da API rodando em desenvolvimento é: http://localhost:3000
+
+Nas rotas marcadas com "Acesso: Autenticado (Token JWT)", você deve incluir
+o cabeçalho Authorization em sua chamada HTTP:
+Authorization: Bearer <seu_token_jwt>
+
+------------------------------------------------------------------------
+1. ROTAS DE AUTENTICAÇÃO (Prefix: /api/auth)
+------------------------------------------------------------------------
+- POST   /api/auth/login
+  Acesso: Público
+  Descrição: Realiza login do usuário com e-mail e senha. Retorna o token JWT e dados do usuário.
+  Exemplo de URL: POST http://localhost:3000/api/auth/login
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "email": "artur@example.com",
+    "senha": "senha_secreta"
+  }
+  Como Testar: Envie uma requisição POST com o e-mail e a senha cadastrados. O servidor retornará o token JWT que deve ser salvo no localStorage e usado nas rotas protegidas.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'artur@example.com',
+      senha: 'senha_secreta'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/auth/cadastro
+  Acesso: Público
+  Descrição: Cadastra um novo usuário (tipos válidos: ADOTANTE, ONG, PROFISSIONAL).
+  Exemplo de URL: POST http://localhost:3000/api/auth/cadastro
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Artur",
+    "sobrenome": "Silva",
+    "email": "artur@example.com",
+    "telefone": "11987654321",
+    "senha": "senha_secreta",
+    "tipo_usuario": "ADOTANTE"
+  }
+  Como Testar: Envie uma requisição POST com as informações do novo cadastro. O servidor registrará o usuário e retornará um token de acesso inicial.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/auth/cadastro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      nome: 'Artur',
+      sobrenome: 'Silva',
+      email: 'artur@example.com',
+      telefone: '11987654321',
+      senha: 'senha_secreta',
+      tipo_usuario: 'ADOTANTE'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/auth/registro
+  Acesso: Público
+  Descrição: Atalho (alias) para cadastro de usuário. Funciona de forma idêntica à rota de cadastro.
+  Exemplo de URL: POST http://localhost:3000/api/auth/registro
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Artur",
+    "sobrenome": "Silva",
+    "email": "artur@example.com",
+    "telefone": "11987654321",
+    "senha": "senha_secreta"
+  }
+  Como Testar: Envie uma requisição POST igual à de cadastro.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/auth/registro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      nome: 'Artur',
+      sobrenome: 'Silva',
+      email: 'artur@example.com',
+      telefone: '11987654321',
+      senha: 'senha_secreta'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/auth/perfil
+  Acesso: Autenticado (Token JWT)
+  Descrição: Retorna os dados do perfil do usuário autenticado no momento.
+  Exemplo de URL: GET http://localhost:3000/api/auth/perfil
+  Como Testar: Envie uma requisição GET com o cabeçalho "Authorization: Bearer <seu_token_jwt>". Retorna os dados do usuário do token.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/auth/perfil', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+2. ROTAS DE USUÁRIOS (Prefix: /api/usuarios)
+------------------------------------------------------------------------
+- POST   /api/usuarios
+  Acesso: Público
+  Descrição: Cria um novo usuário (chama internamente a lógica de cadastro).
+  Exemplo de URL: POST http://localhost:3000/api/usuarios
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Artur",
+    "sobrenome": "Silva",
+    "email": "artur2@example.com",
+    "telefone": "11987654321",
+    "senha": "senha_secreta"
+  }
+  Como Testar: Envie um POST com os dados de um novo adotante.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/usuarios', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      nome: 'Artur',
+      sobrenome: 'Silva',
+      email: 'artur2@example.com',
+      telefone: '11987654321',
+      senha: 'senha_secreta'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/usuarios/perfil
+  Acesso: Autenticado (Token JWT)
+  Descrição: Retorna dados do perfil do próprio usuário logado.
+  Exemplo de URL: GET http://localhost:3000/api/usuarios/perfil
+  Como Testar: Envie uma requisição GET passando o token JWT do usuário no cabeçalho Authorization.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/usuarios/perfil', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/usuarios/perfil
+  Acesso: Autenticado (Token JWT)
+  Descrição: Atualiza as informações do próprio perfil do usuário autenticado. Todos os campos são opcionais.
+  Exemplo de URL: PUT http://localhost:3000/api/usuarios/perfil
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Artur Alterado",
+    "sobrenome": "Oliveira",
+    "telefone": "11999998888",
+    "foto_perfil": "img/perfil.png",
+    "senha": "nova_senha_secreta"
+  }
+  Como Testar: Envie uma requisição PUT com o cabeçalho Authorization e um JSON contendo apenas os dados que deseja alterar.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/usuarios/perfil', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      nome: 'Artur Alterado',
+      sobrenome: 'Oliveira',
+      telefone: '11999998888'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+3. ROTAS DE ENDEREÇOS (Prefix: /api/enderecos)
+------------------------------------------------------------------------
+- GET    /api/enderecos
+  Acesso: Autenticado (Token JWT)
+  Descrição: Lista todos os endereços vinculados ao usuário logado.
+  Exemplo de URL: GET http://localhost:3000/api/enderecos
+  Como Testar: Envie um GET passando o cabeçalho de autenticação JWT. Retornará um array com seus endereços.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/enderecos', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/enderecos
+  Acesso: Autenticado (Token JWT)
+  Descrição: Adiciona um novo endereço para o usuário autenticado.
+  Exemplo de URL: POST http://localhost:3000/api/enderecos
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "cep": "01001-000",
+    "rua": "Praça da Sé",
+    "numero": "100",
+    "complemento": "Apto 42",
+    "bairro": "Sé",
+    "cidade": "São Paulo",
+    "estado": "SP"
+  }
+  Como Testar: Envie um POST contendo as propriedades do endereço no corpo e o token no cabeçalho.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/enderecos', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      cep: '01001-000',
+      rua: 'Praça da Sé',
+      numero: '100',
+      complemento: 'Apto 42',
+      bairro: 'Sé',
+      cidade: 'São Paulo',
+      estado: 'SP'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/enderecos/:id
+  Acesso: Autenticado (Token JWT)
+  Descrição: Atualiza as informações de um endereço do próprio usuário. Todos os campos são opcionais.
+  Exemplo de URL: PUT http://localhost:3000/api/enderecos/1
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "numero": "150",
+    "complemento": "Bloco B"
+  }
+  Como Testar: Envie um PUT informando o ID do endereço na URL e as alterações no corpo JSON.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/enderecos/1', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      numero: '150',
+      complemento: 'Bloco B'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/enderecos/:id
+  Acesso: Autenticado (Token JWT)
+  Descrição: Deleta um endereço pertencente ao usuário logado.
+  Exemplo de URL: DELETE http://localhost:3000/api/enderecos/1
+  Como Testar: Envie uma requisição DELETE com o ID do endereço na URL e o token de autenticação.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/enderecos/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+4. ROTAS DE ONGS (Prefix: /api/ongs)
+------------------------------------------------------------------------
+- GET    /api/ongs
+  Acesso: Público
+  Descrição: Lista todas as ONGs ativas cadastradas.
+  Exemplo de URL: GET http://localhost:3000/api/ongs
+  Como Testar: Execute uma requisição GET simples. Retorna uma lista de ONGs com e-mails associados.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/ongs')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/ongs/:id
+  Acesso: Público
+  Descrição: Retorna os detalhes de uma ONG específica e a lista de seus pets cadastrados.
+  Exemplo de URL: GET http://localhost:3000/api/ongs/1
+  Como Testar: Execute uma requisição GET especificando o ID da ONG na URL.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/ongs/1')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/ongs
+  Acesso: Autenticado (Token JWT)
+  Descrição: Permite a qualquer usuário autenticado cadastrar uma nova ONG vinculada à sua conta. Altera o tipo de usuário para "ONG".
+  Exemplo de URL: POST http://localhost:3000/api/ongs
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome_ong": "Miau Dote Proteção SP",
+    "cnpj": "12.345.678/0001-90",
+    "descricao": "Resgate e reabilitação de cães e gatos em São Paulo.",
+    "telefone": "11988887777",
+    "site": "http://miaudoteprotecao.org"
+  }
+  Como Testar: Envie uma requisição POST com o cabeçalho Authorization e as informações da ONG.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/ongs', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      nome_ong: 'Miau Dote Proteção SP',
+      cnpj: '12.345.678/0001-90',
+      descricao: 'Resgate e reabilitação de cães e gatos em São Paulo.',
+      telefone: '11988887777',
+      site: 'http://miaudoteprotecao.org'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/ongs
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Atualiza as informações cadastrais da própria ONG associada ao usuário autenticado.
+  Exemplo de URL: PUT http://localhost:3000/api/ongs
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "telefone": "11911112222",
+    "site": "http://novo-site-ong.org"
+  }
+  Como Testar: Envie uma requisição PUT com as alterações nos dados da ONG logada.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/ongs', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      telefone: '11911112222',
+      site: 'http://novo-site-ong.org'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+5. ROTAS DE PROFISSIONAIS (Prefix: /api/profissionais)
+------------------------------------------------------------------------
+- GET    /api/profissionais
+  Acesso: Público
+  Descrição: Lista todos os profissionais ativos cadastrados, com suas categorias de serviço.
+  Exemplo de URL: GET http://localhost:3000/api/profissionais
+  Como Testar: Requisição GET simples. Retorna um array de profissionais com suas categorias.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/profissionais/:id
+  Acesso: Público
+  Descrição: Retorna os detalhes de um profissional específico.
+  Exemplo de URL: GET http://localhost:3000/api/profissionais/1
+  Como Testar: Envie uma requisição GET com o ID do profissional na URL.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais/1')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/profissionais
+  Acesso: Autenticado (Token JWT)
+  Descrição: Cria um perfil de profissional para o usuário autenticado. Altera o tipo de usuário para "PROFISSIONAL".
+  Exemplo de URL: POST http://localhost:3000/api/profissionais
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "especialidade": "Adestramento Comportamental Canino",
+    "registro_professional": "registro-12345",
+    "experiencia_anos": 4,
+    "descricao": "Auxilio na adaptação de cães adotados e correção de problemas comportamentais."
+  }
+  Como Testar: Envie uma requisição POST com as informações profissionais e o cabeçalho de autenticação.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      especialidade: 'Adestramento Comportamental Canino',
+      registro_professional: 'registro-12345',
+      experiencia_anos: 4,
+      descricao: 'Auxilio na adaptação de cães adotados.'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/profissionais
+  Acesso: Autenticado (Token JWT) + Role "PROFISSIONAL"
+  Descrição: Atualiza as informações do próprio perfil profissional logado.
+  Exemplo de URL: PUT http://localhost:3000/api/profissionais
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "experiencia_anos": 5,
+    "descricao": "Adestramento comportamental e consultas domiciliares para cães e gatos."
+  }
+  Como Testar: Envie uma requisição PUT com o cabeçalho de autenticação e os dados de alteração.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      experiencia_anos: 5,
+      descricao: 'Adestramento comportamental e consultas domiciliares para cães e gatos.'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/profissionais/me/categorias
+  Acesso: Autenticado (Token JWT) + Role "PROFISSIONAL"
+  Descrição: Lista todas as categorias de especialidade vinculadas ao profissional logado.
+  Exemplo de URL: GET http://localhost:3000/api/profissionais/me/categorias
+  Como Testar: Envie uma requisição GET passando o token JWT do profissional autenticado.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais/me/categorias', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/profissionais/me/categorias
+  Acesso: Autenticado (Token JWT) + Role "PROFISSIONAL"
+  Descrição: Vincula uma categoria de especialidade profissional existente ao perfil do profissional logado.
+  Exemplo de URL: POST http://localhost:3000/api/profissionais/me/categorias
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "categoria_id": 1
+  }
+  Como Testar: Envie um POST informando o ID da categoria a ser associada ao seu perfil.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais/me/categorias', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      categoria_id: 1
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/profissionais/me/categorias/:categoriaId
+  Acesso: Autenticado (Token JWT) + Role "PROFISSIONAL"
+  Descrição: Desvincula uma categoria de especialidade profissional do perfil do profissional logado.
+  Exemplo de URL: DELETE http://localhost:3000/api/profissionais/me/categorias/1
+  Como Testar: Envie um DELETE especificando o ID da categoria a ser desvinculada na URL.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/profissionais/me/categorias/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+6. ROTAS DE CATEGORIAS (Prefix: /api/categorias)
+------------------------------------------------------------------------
+- GET    /api/categorias
+  Acesso: Público
+  Descrição: Lista todas as categorias de profissionais disponíveis (ex: Veterinário, Adestrador, Passeador, etc.).
+  Exemplo de URL: GET http://localhost:3000/api/categorias
+  Como Testar: Faça uma chamada GET simples. Retorna o array de categorias.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/categorias')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/categorias
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Cria uma nova categoria profissional (exclusivo para administradores).
+  Exemplo de URL: POST http://localhost:3000/api/categorias
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Passeador (Dog Walker)"
+  }
+  Como Testar: Envie um POST contendo o nome da nova categoria com o token de administrador.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/categorias', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      nome: 'Passeador (Dog Walker)'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/categorias/:id
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Exclui uma categoria profissional existente (exclusivo para administradores).
+  Exemplo de URL: DELETE http://localhost:3000/api/categorias/1
+  Como Testar: Envie um DELETE especificando o ID da categoria a ser deletada com o token de administrador.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/categorias/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+7. ROTAS DE PETS (Prefix: /api/pets)
+------------------------------------------------------------------------
+- GET    /api/pets
+  Acesso: Público
+  Descrição: Lista todos os pets disponíveis para adoção. Aceita filtros opcionais na URL (especie, sexo, porte, ong_id, status).
+  Exemplo de URL: GET http://localhost:3000/api/pets?especie=GATO&porte=PEQUENO
+  Como Testar: Envie um GET simples ou com Query Params para testar os filtros de busca.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets?especie=GATO&porte=PEQUENO')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/pets/:id
+  Acesso: Público
+  Descrição: Retorna os detalhes completos de um pet específico, incluindo sua galeria de fotos e informações da ONG proprietária.
+  Exemplo de URL: GET http://localhost:3000/api/pets/1
+  Como Testar: Envie uma requisição GET especificando o ID do pet na URL.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets/1')
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/pets
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Permite que uma ONG cadastre um novo pet para adoção.
+  Exemplo de URL: POST http://localhost:3000/api/pets
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "nome": "Amora",
+    "especie": "GATO",
+    "sexo": "FEMEA",
+    "porte": "PEQUENO",
+    "idade_meses": 8,
+    "peso": 2.5,
+    "raca": "Vira-lata (SRD)",
+    "descricao": "Muito carinhosa, vacinada e esperando por um lar.",
+    "vacinado": true,
+    "castrado": true,
+    "vermifugado": true,
+    "foto_principal": "img/Amora.png",
+    "status_pet": "DISPONIVEL"
+  }
+  Como Testar: Envie um POST com todos os dados do pet com o token de usuário associado a uma ONG.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      nome: 'Amora',
+      especie: 'GATO',
+      sexo: 'FEMEA',
+      porte: 'PEQUENO',
+      idade_meses: 8,
+      peso: 2.5,
+      raca: 'Vira-lata (SRD)',
+      descricao: 'Muito carinhosa, vacinada e esperando por um lar.',
+      vacinado: true,
+      castrado: true,
+      vermifugado: true,
+      foto_principal: 'img/Amora.png',
+      status_pet: 'DISPONIVEL'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/pets/:id
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Atualiza as informações de um pet cadastrado pela ONG. Apenas a ONG proprietária pode atualizar.
+  Exemplo de URL: PUT http://localhost:3000/api/pets/1
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "status_pet": "ADOTADO",
+    "castrado": true
+  }
+  Como Testar: Envie um PUT informando o ID do pet na URL e os dados que deseja atualizar no corpo JSON (com o token da ONG proprietária).
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets/1', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      status_pet: 'ADOTADO',
+      castrado: true
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/pets/:id
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Deleta o cadastro de um pet. Apenas a ONG proprietária pode excluir.
+  Exemplo de URL: DELETE http://localhost:3000/api/pets/1
+  Como Testar: Envie uma requisição DELETE contendo o ID do pet a ser deletado com o token da ONG proprietária.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/pets/:id/fotos
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Adiciona uma foto secundária à galeria do pet especificado.
+  Exemplo de URL: POST http://localhost:3000/api/pets/1/fotos
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "foto_url": "img/amora-brincando-no-quintal.png"
+  }
+  Como Testar: Envie um POST especificando o ID do pet na URL e a URL da foto secundária no corpo JSON.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets/1/fotos', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      foto_url: 'img/amora-brincando-no-quintal.png'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/pets/:petId/fotos/:fotoId
+  Acesso: Autenticado (Token JWT) + Role "ONG"
+  Descrição: Remove uma foto secundária específica da galeria do pet.
+  Exemplo de URL: DELETE http://localhost:3000/api/pets/1/fotos/5
+  Como Testar: Envie um DELETE passando o ID do pet e o ID da foto na URL (requer token da ONG proprietária).
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/pets/1/fotos/5', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+8. ROTAS DE FAVORITOS (Prefix: /api/favoritos)
+------------------------------------------------------------------------
+- GET    /api/favoritos
+  Acesso: Autenticado (Token JWT)
+  Descrição: Retorna uma lista de pets marcados como favoritos pelo usuário logado.
+  Exemplo de URL: GET http://localhost:3000/api/favoritos
+  Como Testar: Envie uma requisição GET com o token JWT.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/favoritos', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/favoritos
+  Acesso: Autenticado (Token JWT)
+  Descrição: Adiciona um pet à lista de favoritos do usuário autenticado.
+  Exemplo de URL: POST http://localhost:3000/api/favoritos
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "pet_id": 1
+  }
+  Como Testar: Envie um POST com o pet_id no corpo JSON e o cabeçalho Authorization.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/favoritos', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      pet_id: 1
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/favoritos/:petId
+  Acesso: Autenticado (Token JWT)
+  Descrição: Remove um pet da lista de favoritos do usuário logado.
+  Exemplo de URL: DELETE http://localhost:3000/api/favoritos/1
+  Como Testar: Envie uma chamada DELETE especificando o ID do pet na URL com o cabeçalho Authorization.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/favoritos/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+9. ROTAS DE ADOÇÕES E SOLICITAÇÕES (Prefix: /api/adocoes)
+------------------------------------------------------------------------
+- GET    /api/adocoes
+  Acesso: Autenticado (Token JWT)
+  Descrição: Lista as solicitações de adoção. Se for Adotante, exibe suas próprias solicitações enviadas. Se for uma ONG, exibe os pedidos recebidos para os seus pets.
+  Exemplo de URL: GET http://localhost:3000/api/adocoes
+  Como Testar: Envie um GET passando o cabeçalho Authorization.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/adocoes', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/adocoes/:id
+  Acesso: Autenticado (Token JWT)
+  Descrição: Retorna os detalhes de uma solicitação de adoção específica, incluindo os dados de sua entrevista (se houver).
+  Exemplo de URL: GET http://localhost:3000/api/adocoes/1
+  Como Testar: Envie uma chamada GET com o ID da solicitação e o token JWT.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/adocoes/1', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/adocoes
+  Acesso: Autenticado (Token JWT)
+  Descrição: Cria e envia um pedido de adoção para um pet específico.
+  Exemplo de URL: POST http://localhost:3000/api/adocoes
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "pet_id": 1,
+    "observacoes": "Moro em casa com espaço e adoro gatos. Tenho tempo disponível para cuidar."
+  }
+  Como Testar: Envie uma requisição POST com o pet_id (ou pet_name como fallback inteligente) e as observações no corpo JSON, juntamente com o token de adotante.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/adocoes', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      pet_id: 1,
+      observacoes: 'Moro em casa com espaço e adoro gatos. Tenho tempo disponível para cuidar.'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- POST   /api/adocoes/:id/entrevista
+  Acesso: Autenticado (Token JWT)
+  Descrição: Registra as respostas da entrevista de adoção enviadas pelo adotante que realizou a solicitação.
+  Exemplo de URL: POST http://localhost:3000/api/adocoes/1/entrevista
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "possui_quintal": true,
+    "possui_outros_animais": false,
+    "quantidade_animais": 0,
+    "mora_em": "CASA",
+    "concorda_visita": true,
+    "observacoes": "Moro com minha família e todos estão de acordo com a adoção."
+  }
+  Como Testar: Envie um POST com o ID do pedido de adoção na URL e o formulário de entrevista preenchido no corpo JSON.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/adocoes/1/entrevista', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      possui_quintal: true,
+      possui_outros_animais: false,
+      quantidade_animais: 0,
+      mora_em: 'CASA',
+      concorda_visita: true,
+      observacoes: 'Moro com minha família e todos estão de acordo com a adoção.'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/adocoes/:id/status
+  Acesso: Autenticado (Token JWT) + Role "ONG" ou "ADMIN"
+  Descrição: Permite à ONG (ou admin) atualizar o status de aprovação de uma solicitação de adoção.
+  Exemplo de URL: PUT http://localhost:3000/api/adocoes/1/status
+  Exemplo de Corpo da Requisição (JSON):
+  {
+    "status": "APROVADA"
+  }
+  Como Testar: Envie um PUT informando o ID da solicitação na URL e o status (APROVADA, REJEITADA, PENDENTE) no corpo JSON, usando o token da ONG proprietária.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/adocoes/1/status', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token')
+    },
+    body: JSON.stringify({
+      status: 'APROVADA'
+    })
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+10. ROTAS DE NOTIFICAÇÕES (Prefix: /api/notificacoes)
+------------------------------------------------------------------------
+- GET    /api/notificacoes
+  Acesso: Autenticado (Token JWT)
+  Descrição: Lista todas as notificações recebidas pelo usuário autenticado.
+  Exemplo de URL: GET http://localhost:3000/api/notificacoes
+  Como Testar: Envie um GET passando o token JWT.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/notificacoes', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/notificacoes/:id/lida
+  Acesso: Autenticado (Token JWT)
+  Descrição: Marca uma notificação específica como lida.
+  Exemplo de URL: PUT http://localhost:3000/api/notificacoes/1/lida
+  Como Testar: Envie um PUT especificando o ID da notificação na URL.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/notificacoes/1/lida', {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/notificacoes/:id
+  Acesso: Autenticado (Token JWT)
+  Descrição: Exclui definitivamente uma notificação pelo ID.
+  Exemplo de URL: DELETE http://localhost:3000/api/notificacoes/1
+  Como Testar: Envie uma chamada DELETE especificando o ID da notificação.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/notificacoes/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+11. ROTAS ADMINISTRATIVAS (Prefix: /api/admin)
+------------------------------------------------------------------------
+- GET    /api/admin/usuarios
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Lista todos os usuários registrados no sistema (exclusivo para painel administrativo).
+  Exemplo de URL: GET http://localhost:3000/api/admin/usuarios
+  Como Testar: Envie uma chamada GET com o token JWT de um administrador.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/usuarios', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- PUT    /api/admin/usuarios/:id/bloquear
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Alterna o estado de bloqueio/desbloqueio da conta de um usuário.
+  Exemplo de URL: PUT http://localhost:3000/api/admin/usuarios/2/bloquear
+  Como Testar: Envie um PUT informando o ID do usuário na URL (requer token de admin).
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/usuarios/2/bloquear', {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/admin/usuarios/:id
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Exclui permanentemente a conta de um usuário do sistema.
+  Exemplo de URL: DELETE http://localhost:3000/api/admin/usuarios/2
+  Como Testar: Envie um DELETE especificando o ID do usuário na URL (requer token de admin).
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/usuarios/2', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/admin/ongs
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Lista todas as ONGs cadastradas (para gestão de auditoria administrativa).
+  Exemplo de URL: GET http://localhost:3000/api/admin/ongs
+  Como Testar: Envie uma chamada GET com o token de administrador.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/ongs', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- DELETE /api/admin/ongs/:id
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Exclui definitivamente uma ONG cadastrada pelo ID.
+  Exemplo de URL: DELETE http://localhost:3000/api/admin/ongs/1
+  Como Testar: Envie uma chamada DELETE informando o ID da ONG com token administrativo.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/ongs/1', {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+- GET    /api/admin/estatisticas
+  Acesso: Autenticado (Token JWT) + Role "ADMIN"
+  Descrição: Retorna os dados analíticos gerais e contagens Consolidadas do banco de dados para alimentar o dashboard administrativo.
+  Exemplo de URL: GET http://localhost:3000/api/admin/estatisticas
+  Como Testar: Envie um GET com o cabeçalho Authorization de admin.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/admin/estatisticas', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+  })
+  .then(res => res.json())
+  .then(data => console.log(data));
+
+------------------------------------------------------------------------
+12. OUTROS ENDPOINTS
+------------------------------------------------------------------------
+- GET    /api/health
+  Acesso: Público
+  Descrição: Endpoint simples para verificar a saúde básica da API e integridade do servidor.
+  Exemplo de URL: GET http://localhost:3000/api/health
+  Como Testar: Execute um GET simples. Retorna status "ok" e o nome do serviço.
+  Exemplo de Código JS:
+  fetch('http://localhost:3000/api/health')
+  .then(res => res.json())
+  .then(data => console.log(data));
